@@ -1,0 +1,15 @@
+post_install() {
+    # a failure only leaves the stock names: it must not stop the install
+    /usr/libexec/choutes-app-identity/choutes-app-overrides ||
+        echo "choutes-app-identity: could not update the app names; the apps keep their usual names" >&2
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    # the generated files belong to no package: take them away with it
+    rm -rf /usr/share/choutes/app-overrides
+    rmdir --ignore-fail-on-non-empty /usr/share/choutes 2>/dev/null || true
+}

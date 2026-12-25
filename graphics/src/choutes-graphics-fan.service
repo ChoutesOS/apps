@@ -1,0 +1,18 @@
+[Unit]
+Description=Follow the graphics card fan curve chosen in Choutes
+ConditionDirectoryNotEmpty=/etc/choutes/graphics
+After=choutes-graphics.service
+
+[Service]
+ExecStart=/usr/libexec/choutes-graphics-helper fan
+# the card takes its fan back whatever way the loop ends
+ExecStopPost=/usr/libexec/choutes-graphics-helper fan-auto
+Restart=on-failure
+RestartSec=5
+Nice=-5
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

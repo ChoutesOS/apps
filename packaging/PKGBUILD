@@ -1,0 +1,139 @@
+# Maintainer: ChoutesOS <admin@choutes.com>
+#
+# The ChoutesOS apps: one CMake tree, one package per app. Each app folder
+# installs into the CMake component named after its package, and
+# cmake/ChoutesPackageInstall.cmake stages every component into its own
+# folder and refuses a file that lands in no package or in two. Each
+# package_<name>() below copies its folder. An app folder marked
+# NOT_WRITTEN_YET in CMakeLists.txt has no package function here: makepkg
+# would build an empty package for it. The build checks both directions.
+
+pkgbase=choutes-desktop-apps
+pkgname=(
+  choutes-taskmanager
+  choutes-calendar
+  choutes-clock
+  choutes-scan
+  choutes-graphics
+  xdg-desktop-portal-choutes
+  choutes-app-identity
+  choutes-controlpanel
+  choutes-regedit
+)
+pkgver=1.0.6
+pkgrel=1
+pkgdesc='ChoutesOS apps'
+arch=('x86_64')
+url='https://github.com/ChoutesOS/apps'
+license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'CC0-1.0')
+makedepends=(
+  'cmake' 'extra-cmake-modules' 'ninja' 'pkgconf' 'gettext' 'python'
+  'qt6-base' 'qt6-declarative' 'qt6-multimedia' 'qt6-wayland' 'qt6-tools'
+  'ki18n' 'kdbusaddons' 'kio' 'kservice' 'kwayland' 'kcoreaddons' 'kconfig'
+  'kguiaddons' 'knotifications' 'kwindowsystem' 'kstatusnotifieritem' 'kcrash'
+  'plasma-wayland-protocols' 'wayland' 'dconf' 'dbus'
+)
+
+_tree() { realpath "${startdir}/.."; }
+# the Qt and KDE parts every app window is drawn with
+_qml=('qt6-base' 'qt6-declarative' 'ki18n' 'kdbusaddons' 'choutes-ui')
+
+build() {
+  # the About cards read VERSION; pacman reads pkgver
+  [ "$(cat "$(_tree)/VERSION")" = "${pkgver}" ] ||
+    { echo "VERSION and pkgver differ" >&2; return 1; }
+  cmake -S "$(_tree)" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=ON
+  cmake --build build
+  # every file in exactly one package, before any package is made
+  cmake -DBUILD_DIR=build -DSTAGE_DIR=stage -DPKGBUILD="${startdir}/PKGBUILD" \
+    -P "$(_tree)/cmake/ChoutesPackageInstall.cmake"
+}
+
+check() {
+  # ctest prints "No tests were found!!!" and exits 0; a tree whose tests
+  # stopped being registered would then pass with nothing run
+  export CTEST_NO_TESTS_ACTION=error
+  # the QtTest programs run without a display
+  export QT_QPA_PLATFORM=offscreen
+  ctest --test-dir build --output-on-failure
+}
+
+_ship() {
+  cp -a "${srcdir}/stage/${pkgname}/." "${pkgdir}/"
+  install -Dm644 "$(_tree)/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "$(_tree)/CREDITS.md" "${pkgdir}/usr/share/licenses/${pkgname}/CREDITS.md"
+  cp -a "$(_tree)/LICENSES" "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
+
+package_choutes-taskmanager() {
+  pkgdesc='ChoutesOS Task Manager: apps, processes, performance and services'
+  depends=("${_qml[@]}" 'kirigami')
+  optdepends=('polkit: end a process of another user'
+              'hwdata: graphics card names'
+              'kde-cli-tools: open a program from the Run box')
+  # the older Task Manager package ships the same desktop file
+  conflicts=('choutes-task-manager')
+  _ship
+}
+
+package_choutes-calendar() {
+  pkgdesc='ChoutesOS Calendar'
+  depends=("${_qml[@]}" 'systemd')
+  _ship
+}
+
+package_choutes-clock() {
+  pkgdesc='ChoutesOS Clock: alarms, timers, stopwatch and world clocks'
+  depends=("${_qml[@]}" 'qt6-multimedia' 'systemd' 'polkit')
+  _ship
+}
+
+package_choutes-scan() {
+  pkgdesc='ChoutesOS Scan: pages from a USB or network scanner'
+  depends=("${_qml[@]}" 'kirigami' 'sane')
+  optdepends=('sane-airscan: network scanners'
+              'ipp-usb: USB scanners that speak IPP')
+  _ship
+}
+
+package_choutes-graphics() {
+  pkgdesc='ChoutesOS graphics card panel'
+  depends=("${_qml[@]}" 'kirigami' 'polkit' 'systemd')
+  optdepends=('hwdata: graphics card names')
+  _ship
+}
+
+package_xdg-desktop-portal-choutes() {
+  pkgdesc='ChoutesOS screen sharing: choose what to share, see while it is shared'
+  depends=("${_qml[@]}" 'kwayland' 'wayland' 'xdg-desktop-portal' 'xdg-desktop-portal-kde')
+  optdepends=('pipewire: the shared picture')
+  _ship
+}
+
+package_choutes-app-identity() {
+  pkgdesc='ChoutesOS names and icons for the stock apps'
+  arch=('any')
+  depends=('python')
+  install=choutes-app-identity.install
+  _ship
+  # written again each time a package adds, changes or removes a .desktop
+  install -Dm644 "${startdir}/choutes-app-identity.hook" \
+    "${pkgdir}/usr/share/libalpm/hooks/choutes-app-identity.hook"
+}
+
+package_choutes-controlpanel() {
+  pkgdesc='ChoutesOS Control Panel: every setting of the PC by category'
+  depends=("${_qml[@]}" 'kirigami' 'kio' 'kservice' 'choutes-settings')
+  optdepends=('choutes-taskmanager: Task Manager entry'
+              'choutes-regedit: Registry Editor entry')
+  _ship
+}
+
+package_choutes-regedit() {
+  pkgdesc='ChoutesOS Registry Editor: browse and change dconf settings'
+  depends=("${_qml[@]}" 'dconf' 'polkit')
+  _ship
+}

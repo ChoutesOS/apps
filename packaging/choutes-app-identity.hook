@@ -1,0 +1,13 @@
+# The names and icons of the stock apps are written next to their own
+# .desktop files, again each time a package changes one of those.
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/share/applications/*.desktop
+
+[Action]
+Description = Updating the names and icons of the stock apps...
+When = PostTransaction
+Exec = /bin/sh -c '/usr/libexec/choutes-app-identity/choutes-app-overrides || echo "choutes-app-identity: could not update the app names; the apps keep their usual names" >&2'
