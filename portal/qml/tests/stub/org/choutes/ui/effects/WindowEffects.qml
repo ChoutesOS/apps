@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 // Stands in for the C++ part of org.choutes.ui (blur behind a window) when

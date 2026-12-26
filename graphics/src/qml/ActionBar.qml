@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // The foot of the Performance and Fan pages: what the last change did,

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Services: the system's services, and starting, stopping or restarting

@@ -1,11 +1,10 @@
 # Credits
 
-ChoutesOS apps is based on the open-source `apps` project of Raye Linux:
-https://github.com/Raye-Linux/apps
+ChoutesOS apps is based on the open-source `apps` project by techoraye.
 
-Original work: copyright 2026 Raye Linux (techoraye and contributors).
+Original work: copyright 2026 techoraye and contributors.
 License: GPL-3.0-or-later; some files LGPL-2.1-or-later or CC0-1.0, as their headers say. The license texts are in `LICENSE`, `LICENSES/`.
-The copyright lines at the top of each source file are kept as they were.
+The copyright lines at the top of each source file name the same authors.
 
 ## Changes made by ChoutesOS
 

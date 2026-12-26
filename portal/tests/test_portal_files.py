@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Raye Linux
+# SPDX-FileCopyrightText: 2026 techoraye and contributors
 # SPDX-License-Identifier: LGPL-2.1-or-later
 """The files that make xdg-desktop-portal, D-Bus, systemd and KWin find
 and trust the backend agree with each other.

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 // One thing that can be shared: a 216 x 140 picture with 8 px corners and

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Raye Linux
+# SPDX-FileCopyrightText: 2026 techoraye and contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The policy, the two services and the Start entry agree with the code:
 one helper path, and the page arguments main.cpp knows."""

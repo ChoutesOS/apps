@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // A link of the Control Panel, underlined under the pointer. Tasks are in

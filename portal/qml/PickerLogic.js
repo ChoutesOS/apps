@@ -1,5 +1,5 @@
 .pragma library
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 // What the share picker decides without drawing anything: which tabs it

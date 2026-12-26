@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-FileCopyrightText: 2026 Raye Linux
+# SPDX-FileCopyrightText: 2026 techoraye and contributors
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # sync-upstream.sh on two small fake releases, offline.
 # usage: test_sync_upstream.sh <sync-upstream.sh> <folder for the work>

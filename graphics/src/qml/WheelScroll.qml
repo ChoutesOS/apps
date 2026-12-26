@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The mouse wheel, as on Windows: one notch moves the view by the
 // "lines per notch" setting (3 by default), about 100 px, in a short

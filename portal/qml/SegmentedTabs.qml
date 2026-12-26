@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 // The tabs above the grid ("Entire screen", "Window", "Area"): one rounded

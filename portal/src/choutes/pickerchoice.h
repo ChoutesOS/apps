@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Raye Linux
+// SPDX-FileCopyrightText: 2026 techoraye and contributors
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 // Which window asks what to share: the Choutes picker when it is built in,
