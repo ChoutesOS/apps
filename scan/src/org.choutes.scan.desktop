@@ -2,10 +2,13 @@
 Type=Application
 Name=Scan
 Name[fr]=Numériser
+Name[ms]=Imbas
 GenericName=Scanner
 GenericName[fr]=Scanner
+GenericName[ms]=Pengimbas
 Comment=Scan pages to a PDF or a picture
 Comment[fr]=Numérisez des pages en PDF ou en image
+Comment[ms]=Imbas halaman kepada PDF atau gambar
 Exec=choutes-scan
 Icon=org.choutes.scan
 Categories=Graphics;Scanning;Qt;

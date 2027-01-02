@@ -17,9 +17,10 @@ them as one PDF or as pictures.
 
 ## Tests
 
-`src/scanlogic.*` reads what SANE says and builds the command; `src/scandocument.*`
-keeps and writes the pages; `src/scancontroller.*` runs `scanimage`. The tests put a
-stand-in `scanimage` first in `PATH`, so no scanner is needed:
+Scan is written in Rust, with its window in QML. `src/scanimage.rs` reads what
+SANE says, builds the command and runs `scanimage`; `src/document.rs` keeps and
+writes the pages; `src/controller.rs` is what the window uses. The tests run a
+stand-in `scanimage`, so no scanner is needed:
 
     ctest -R choutes-scan
 

@@ -1,0 +1,186 @@
+# Malay words of Scan.
+msgid ""
+msgstr ""
+"Project-Id-Version: choutes-scan\n"
+"PO-Revision-Date: 2027-01-02 12:00+0000\n"
+"Last-Translator: ChoutesOS\n"
+"Language-Team: Malay\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "@info"
+msgid "The scanner is busy. Try again in a moment."
+msgstr "Pengimbas sedang sibuk. Cuba lagi sebentar lagi."
+
+msgctxt "@info"
+msgid "Put a page in the scanner, then try again."
+msgstr "Letakkan halaman dalam pengimbas, kemudian cuba lagi."
+
+msgctxt "@info"
+msgid "The scan was canceled."
+msgstr "Imbasan telah dibatalkan."
+
+msgctxt "@info"
+msgid "The scanner didn't accept those settings. Try another resolution."
+msgstr "Pengimbas tidak menerima tetapan itu. Cuba resolusi lain."
+
+msgctxt "@info"
+msgid "The scanner stopped answering. Check that it is on and connected."
+msgstr "Pengimbas berhenti memberi respons. Pastikan ia hidup dan bersambung."
+
+msgctxt "@info"
+msgid "No scanner found."
+msgstr "Tiada pengimbas ditemui."
+
+msgctxt "@info"
+msgid "The scan didn't work."
+msgstr "Imbasan tidak berjaya."
+
+msgctxt "@info"
+msgid "A scanned page could not be read back."
+msgstr "Satu halaman yang diimbas tidak dapat dibaca semula."
+
+msgctxt "@info"
+msgid "The PDF could not be written."
+msgstr "PDF tidak dapat ditulis."
+
+msgctxt "@info"
+msgid "The file could not be saved there."
+msgstr "Fail tidak dapat disimpan di situ."
+
+msgctxt "@info"
+msgid "There is nothing to save yet. Scan a page first."
+msgstr "Belum ada apa-apa untuk disimpan. Imbas satu halaman dahulu."
+
+msgctxt "@info"
+msgid "No scanner found. Turn it on, then look again."
+msgstr "Tiada pengimbas ditemui. Hidupkannya, kemudian cari semula."
+
+msgctxt "@info"
+msgid "Previewing…"
+msgstr "Menyediakan pratonton…"
+
+msgctxt "@info"
+msgid "Scanning…"
+msgstr "Mengimbas…"
+
+msgctxt "@info"
+msgid "The scanner sent nothing readable. Try again."
+msgstr "Pengimbas tidak menghantar apa-apa yang boleh dibaca. Cuba lagi."
+
+msgctxt "@info"
+msgid "The page could not be kept. Is the disk full?"
+msgstr "Halaman tidak dapat disimpan sementara. Adakah cakera penuh?"
+
+msgctxt "@info"
+msgid "Pick a folder on this computer."
+msgstr "Pilih folder pada komputer ini."
+
+msgctxt "@info %1 is a file name"
+msgid "Saved as %1."
+msgstr "Disimpan sebagai %1."
+
+msgid "Scan"
+msgstr "Imbas"
+
+msgid "Scan with this scanner"
+msgstr "Imbas dengan pengimbas ini"
+
+msgid "Save the scan"
+msgstr "Simpan imbasan"
+
+msgid "PDF document (*.pdf)"
+msgstr "Dokumen PDF (*.pdf)"
+
+msgid "JPEG picture (*.jpg)"
+msgstr "Gambar JPEG (*.jpg)"
+
+msgid "PNG picture (*.png)"
+msgstr "Gambar PNG (*.png)"
+
+msgctxt "@label"
+msgid "Scanner"
+msgstr "Pengimbas"
+
+msgid "Looking for scanners…"
+msgstr "Mencari pengimbas…"
+
+msgid "No scanner found"
+msgstr "Tiada pengimbas ditemui"
+
+msgctxt "@action:button"
+msgid "Look for scanners"
+msgstr "Cari pengimbas"
+
+msgctxt "@label"
+msgid "Color"
+msgstr "Warna"
+
+msgid "Color"
+msgstr "Warna"
+
+msgid "Grayscale"
+msgstr "Skala kelabu"
+
+msgctxt "@label"
+msgid "Resolution"
+msgstr "Resolusi"
+
+msgid "%1 dpi"
+msgstr "%1 dpi"
+
+msgctxt "@label"
+msgid "Save as"
+msgstr "Simpan sebagai"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "JPEG"
+msgstr "JPEG"
+
+msgid "PNG"
+msgstr "PNG"
+
+msgctxt "@action:button"
+msgid "Preview"
+msgstr "Pratonton"
+
+msgctxt "@action:button"
+msgid "Scan another page"
+msgstr "Imbas halaman lain"
+
+msgctxt "@action:button"
+msgid "Scan"
+msgstr "Imbas"
+
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "The scanned picture"
+msgstr "Gambar yang diimbas"
+
+msgid "Ready to scan"
+msgstr "Sedia untuk mengimbas"
+
+msgid "Turn your scanner on and connect it to your network or to a USB port, then look again."
+msgstr "Hidupkan pengimbas dan sambungkannya pada rangkaian atau port USB, kemudian cari semula."
+
+msgid "Put your page in the scanner, then press Preview or Scan."
+msgstr "Letakkan halaman dalam pengimbas, kemudian tekan Pratonton atau Imbas."
+
+msgctxt "@action:button"
+msgid "Remove this page"
+msgstr "Buang halaman ini"
+
+msgctxt "@action:button"
+msgid "Save…"
+msgstr "Simpan…"
+
+msgctxt "@action:button"
+msgid "Start over"
+msgstr "Mula semula"

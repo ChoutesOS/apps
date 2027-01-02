@@ -27,7 +27,7 @@ arch=('x86_64')
 url='https://github.com/ChoutesOS/apps'
 license=('GPL-3.0-or-later' 'LGPL-2.1-or-later' 'CC0-1.0')
 makedepends=(
-  'cmake' 'extra-cmake-modules' 'ninja' 'pkgconf' 'gettext' 'python'
+  'cmake' 'extra-cmake-modules' 'ninja' 'pkgconf' 'gettext' 'python' 'cargo'
   'qt6-base' 'qt6-declarative' 'qt6-multimedia' 'qt6-wayland' 'qt6-tools'
   'ki18n' 'kdbusaddons' 'kio' 'kservice' 'kwayland' 'kcoreaddons' 'kconfig'
   'kguiaddons' 'knotifications' 'kwindowsystem' 'kstatusnotifieritem' 'kcrash'

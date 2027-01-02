@@ -27,7 +27,7 @@ cmake -S . -B build -G Ninja -DBUILD_TESTING=ON
 cmake --build build
 ```
 
-Needs Qt 6 and the KDE Frameworks 6 development packages. The folders marked `NOT_WRITTEN_YET` in `CMakeLists.txt` are apps still to come.
+Needs Qt 6 and the KDE Frameworks 6 development packages, and Rust for Scan. The folders marked `NOT_WRITTEN_YET` in `CMakeLists.txt` are apps still to come.
 
 ## Test
 

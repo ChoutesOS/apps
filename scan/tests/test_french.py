@@ -2,7 +2,7 @@
 
 ki18n falls back on the English silently, so a forgotten string shows up
 in English in the middle of a French window. The strings are read with
-xgettext, from the QML and from the C++.
+xgettext, from the QML and from the Rust.
 """
 import re
 import shutil
@@ -32,7 +32,7 @@ class French(unittest.TestCase):
         self.assertTrue(xgettext, "xgettext is needed to read the strings")
         wanted = {}
         with tempfile.TemporaryDirectory() as tmp:
-            for lang, files in (("JavaScript", sorted(SRC.glob("qml/*.qml"))), ("C++", sorted(SRC.glob("*.cpp")))):
+            for lang, files in (("JavaScript", sorted(SRC.glob("qml/*.qml"))), ("Rust", sorted(SRC.glob("*.rs")))):
                 pot = Path(tmp) / (lang + ".pot")
                 subprocess.run([xgettext, "--from-code=UTF-8", "-L", lang, *KEYWORDS, "--no-location", "--no-wrap",
                                 "-o", str(pot)] + [str(f) for f in files], check=True)

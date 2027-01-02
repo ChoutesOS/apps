@@ -17,4 +17,8 @@ Modified by ChoutesOS on 25 December 2026:
 - Registry Editor reads pacman's database to find files a package keeps on update, and hides .pacnew, .pacsave and .pacorig files.
 - The windows depend on choutes-ui for the org.choutes.ui module.
 
+Modified by ChoutesOS on 2 January 2027:
+
+- Scan is rewritten in Rust. It is built with these Rust libraries, all under MIT or Apache-2.0: cxx, cxx-qt, cxx-qt-lib, cxx-qt-lib-extras, flate2, image, pdf-writer, png, rustix and tempfile.
+
 ChoutesOS's changes are released under the same license as the original work.

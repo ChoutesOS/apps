@@ -10,6 +10,7 @@ import QtQuick.Controls as QQC2
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
+import org.choutes.scan
 import org.choutes.ui
 
 MicaWindow {
@@ -23,9 +24,21 @@ MicaWindow {
     visible: true
     // a screen too small for the page: the window opens maximized
     Component.onCompleted: {
+        scan.takeArguments(Qt.application.arguments)
+        scan.refresh()
         if (width > Screen.desktopAvailableWidth * 0.9 || height > Screen.desktopAvailableHeight * 0.9)
             showMaximized()
     }
+
+    // Scan was opened again: this window comes forward
+    function activated(commandLine) {
+        show()
+        raise()
+        requestActivate()
+        scan.takeArguments(commandLine)
+    }
+
+    ScanController { id: scan }
 
     readonly property var resolutions: [75, 150, 300, 600]
     readonly property var formats: ["pdf", "jpg", "png"]
@@ -143,8 +156,8 @@ MicaWindow {
                 }
                 AccentButton {
                     Layout.fillWidth: true
-                    text: scan.document.count > 0 ? i18nc("@action:button", "Scan another page")
-                                                  : i18nc("@action:button", "Scan")
+                    text: scan.pages.length > 0 ? i18nc("@action:button", "Scan another page")
+                                                : i18nc("@action:button", "Scan")
                     enabled: !scan.busy && scan.device !== ""
                     onClicked: scan.scan()
                 }
@@ -231,7 +244,7 @@ MicaWindow {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Tokens.s4
-                visible: scan.document.count > 0
+                visible: scan.pages.length > 0
 
                 ListView {
                     id: strip
@@ -240,7 +253,7 @@ MicaWindow {
                     orientation: ListView.Horizontal
                     spacing: Tokens.s3
                     clip: true
-                    model: scan.document.pages
+                    model: scan.pages
                     delegate: Rectangle {
                         required property int index
                         required property string modelData
@@ -276,7 +289,7 @@ MicaWindow {
                             width: 24
                             height: 24
                             icon.name: "edit-delete"
-                            onClicked: scan.document.removePage(parent.index)
+                            onClicked: scan.removePage(parent.index)
                             Accessible.name: i18nc("@action:button", "Remove this page")
                         }
                     }
@@ -287,7 +300,8 @@ MicaWindow {
                         text: i18nc("@action:button", "Save…")
                         enabled: !scan.busy
                         onClicked: {
-                            saveDialog.currentFile = "file://" + StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/" + scan.suggestedName()
+                            saveDialog.currentFile = "file://" + StandardPaths.writableLocation(StandardPaths.DocumentsLocation) + "/scan-"
+                                                     + Qt.formatDateTime(new Date(), "yyyy-MM-dd-HHmm") + "." + scan.format
                             saveDialog.open()
                         }
                     }
@@ -295,7 +309,7 @@ MicaWindow {
                         accent: false
                         text: i18nc("@action:button", "Start over")
                         enabled: !scan.busy
-                        onClicked: scan.document.clear()
+                        onClicked: scan.clearPages()
                     }
                 }
             }

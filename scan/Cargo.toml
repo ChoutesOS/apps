@@ -1,0 +1,21 @@
+[package]
+name = "choutes-scan"
+version = "0.0.0" # the About version comes from ../VERSION, see build.rs
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+cxx = "1"
+cxx-qt = "0.10"
+cxx-qt-lib = { version = "0.10", features = ["qt_gui", "qt_qml"] }
+cxx-qt-lib-extras = "0.10"
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+pdf-writer = "0.16"
+png = "0.18"
+rustix = { version = "1", features = ["process"] }
+tempfile = "3"
+
+[build-dependencies]
+cxx-qt-build = "0.10"

@@ -27,7 +27,7 @@ def sources(*patterns):
 
 class RootTerms(unittest.TestCase):
     def test_i18n_strings(self):
-        bad = [f"{p.relative_to(REPO)}: {s}" for p in sources("*.qml", "*.js", "*.cpp")
+        bad = [f"{p.relative_to(REPO)}: {s}" for p in sources("*.qml", "*.js", "*.cpp", "*.rs")
                for s in CALL.findall(p.read_text(encoding="utf-8", errors="replace")) if OLD.search(s)]
         self.assertEqual(bad, [])
 
